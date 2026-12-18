@@ -3,10 +3,34 @@ lg=love.graphics
 
 gw,gh=96,96
 
+require('lib.require')
+
 function love.load()
-  shove.setResolution(gw,gh,{fitMethod="aspect",renderMode="layer"})
+  shove.setResolution(gw,gh,{fitMethod="pixel",renderMode="layer"})
   shove.setScalingFilter("nearest")
   shove.createLayer("screen")
+
+  lg.setLineStyle("rough")
+
+  font=lg.newFont('assets/fonts/monogram.ttf',14)
+  lg.setFont(font)
+
+  gs=require('hump.gamestate')
+  gs.registerEvents()
+
+  states=require.tree('states')
+
+  gs.switch(states.game)
+end
+
+function beginDraw()
+  shove.beginDraw()
+  shove.beginLayer("screen")
+end
+
+function endDraw()
+  shove.endLayer()
+  shove.endDraw()
 end
 
 function love.update(dt)
@@ -14,14 +38,7 @@ function love.update(dt)
 end
 
 function love.draw()
-  shove.beginDraw()
-    shove.beginLayer("screen")
-      lg.clear(1,1,1)
 
-      lg.setColor(0.1,0.5,1)
-      lg.circle("fill",gw/2,gh/2,24)
-    shove.endLayer()
-  shove.endDraw()
 end
 
 function love.keypressed(key)
