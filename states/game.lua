@@ -4,6 +4,8 @@ function game:enter()
   self.input={}
   self.try=1
   self.tries={}
+  self.outcomes={}
+  self.word={"m","a","y","o"}
 end
 
 function game:update(dt)
@@ -46,8 +48,18 @@ function game:draw()
         lg.print(self.input[i],(i-1)*sc+ox+2,(self.try-1)*sc+oy-3)
     end
 
+    local colors={
+      {0.3,0.3,0.3,1},
+      {46/256, 191/256, 38/256},
+      {224/256, 195/256, 27/256}
+    }
+
     for y,v in ipairs(self.tries) do
       for i=1,#v do
+        local c=self.outcomes[y][i]
+        lg.setColor(colors[c+1])
+        lg.rectangle("fill",(i-1)*sc+ox,(y-1)*sc+oy,s,s)
+        lg.setColor(1,1,1,1)
         lg.print(v[i],(i-1)*sc+ox+2,(y-1)*sc+oy-3)
       end
     end
@@ -66,6 +78,31 @@ function game:keypressed(k)
       table.insert(t,v)
     end
     table.insert(self.tries,t)
+
+    table.insert(self.outcomes,{})
+    local o=self.outcomes[#self.outcomes]
+
+    for k,v in ipairs(t) do
+      local found=0
+      table.insert(o,0)
+      for i,j in ipairs(self.word) do
+        if v==j then
+          if k==i then
+            found=1
+            o[#o]=1
+          else
+            found=2
+            o[#o]=2
+          end
+          break
+        end
+      end
+      print(found)
+    end
+
+    print(inspect(self.outcomes))
+
+
     self.input={}
     self.try=self.try+1
   end
