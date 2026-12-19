@@ -6,13 +6,14 @@ gw,gh=96,96
 require('lib.require')
 
 function love.load()
-  shove.setResolution(gw,gh,{fitMethod="pixel",renderMode="layer"})
+  shove.setResolution(gw,gh,{fitMethod="aspect",renderMode="layer"})
+  shove.setWindowMode(480, 480, {resizable = true})
   shove.setScalingFilter("nearest")
   shove.createLayer("screen")
 
   lg.setLineStyle("rough")
 
-  font=lg.newFont('assets/fonts/monogram.ttf',14)
+  font=lg.newFont('assets/fonts/monogram.ttf',16)
   lg.setFont(font)
 
   gs=require('hump.gamestate')
