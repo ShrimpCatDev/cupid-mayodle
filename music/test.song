@@ -1,0 +1,45 @@
+{
+  "format": "cupid.song",
+  "version": 1,
+  "bpm": 200,
+  "stepsPerBeat": 4,
+  "steps": 16,
+  "swing": 0,
+  "loop": true,
+  "channels": [
+    {"name":"Meow","volume":0.8,"mute":false,"instrument":{"type":"synth","wave":"square","volume":0.67,"attack":0,"decay":0.08,"sustain":0.19,"release":0.18,"duty":0.5,"vibratoDepth":0.08,"vibratoSpeed":5,"lowpass":0.34}}
+  ],
+  "patterns": [
+    {"name":"A", "notes": [
+      {"channel":0,"step":0,"length":1,"note":76,"volume":1},
+      {"channel":0,"step":2,"length":1,"note":76,"volume":1},
+      {"channel":0,"step":4,"length":1,"note":72,"volume":1},
+      {"channel":0,"step":6,"length":1,"note":72,"volume":1},
+      {"channel":0,"step":8,"length":1,"note":69,"volume":1},
+      {"channel":0,"step":10,"length":1,"note":69,"volume":1},
+      {"channel":0,"step":12,"length":1,"note":65,"volume":1},
+      {"channel":0,"step":14,"length":1,"note":65,"volume":1}
+    ] },
+    {"name":"B", "notes": [
+      {"channel":0,"step":0,"length":1,"note":69,"volume":1},
+      {"channel":0,"step":2,"length":1,"note":69,"volume":1},
+      {"channel":0,"step":4,"length":1,"note":72,"volume":1},
+      {"channel":0,"step":6,"length":1,"note":72,"volume":1},
+      {"channel":0,"step":8,"length":1,"note":74,"volume":1},
+      {"channel":0,"step":10,"length":1,"note":74,"volume":1},
+      {"channel":0,"step":12,"length":1,"note":71,"volume":1},
+      {"channel":0,"step":14,"length":1,"note":71,"volume":1}
+    ] },
+    {"name":"C", "notes": [
+      {"channel":0,"step":0,"length":1,"note":67,"volume":1},
+      {"channel":0,"step":2,"length":1,"note":67,"volume":1},
+      {"channel":0,"step":4,"length":1,"note":64,"volume":1},
+      {"channel":0,"step":6,"length":1,"note":64,"volume":1},
+      {"channel":0,"step":8,"length":1,"note":67,"volume":1},
+      {"channel":0,"step":10,"length":1,"note":67,"volume":1},
+      {"channel":0,"step":12,"length":1,"note":71,"volume":1},
+      {"channel":0,"step":14,"length":1,"note":71,"volume":1}
+    ] }
+  ],
+  "order": [0,1,2]
+}

@@ -37,9 +37,13 @@ function game:draw()
       end
     end
 
+    lg.setColor(1,1,1,0.5)
+    local p=math.min(math.max(#self.input-1,0),3)
+    lg.rectangle("fill",p*sc+ox,(self.try-1)*sc+oy,s,s)
     lg.setColor(1,1,1,1)
+
     for i=1,#self.input do
-      lg.print(self.input[i],(i-1)*sc+ox+2,(self.try-1)*sc+oy-3)
+        lg.print(self.input[i],(i-1)*sc+ox+2,(self.try-1)*sc+oy-3)
     end
 
     for y,v in ipairs(self.tries) do
