@@ -7,7 +7,7 @@ require('lib.require')
 
 function love.load()
   inspect=require('lib.inspect')
-  
+
   shove.setResolution(gw,gh,{fitMethod="aspect",renderMode="layer"})
   shove.setWindowMode(480, 480, {resizable = true})
   shove.setScalingFilter("nearest")

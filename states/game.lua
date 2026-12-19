@@ -6,6 +6,8 @@ function game:enter()
   self.tries={}
   self.outcomes={}
   self.word={"m","a","y","o"}
+
+  self.mayo=lg.newImage("assets/mayo.png")
 end
 
 function game:update(dt)
@@ -14,16 +16,27 @@ end
 
 function game:draw()
   beginDraw()
-    lg.clear(0.1,0.5,1,1)
+    lg.clear(59/256, 110/256, 219/256)
 
     --psp larp background
-    for i=1,2 do
+    --[[for i=1,2 do
       lg.setColor(1,1,1,0.4)
       for x=0,gw do
         local y=math.cos((love.timer.getTime()/i)+(x*0.05)+i)*8+(16*i)+(math.sin((love.timer.getTime()/i)+(x*0.06)-i+2)*2)
         lg.rectangle("fill",x,gh-y,1,y)
       end
-    end
+    end]]
+
+
+
+    local w,h=48,48
+    local x,y=gw/2-w/2,gh/2-h/2
+
+    lg.setColor(0.5,0.5,0.5,1)
+    lg.rectangle("fill",x,y+4,w-1,h-1,2,2)
+
+    lg.setColor(1,1,1,1)
+    lg.rectangle("fill",x,y,w-1,h-1,2,2)
 
     lg.setColor(0.5,0.5,0.5,1)
     local s=10
@@ -33,6 +46,7 @@ function game:draw()
     local ox=sc*(lx/2)+lx
     local oy=sc*(ly/2)+ly
 
+
     for y=0,ly-1 do
       for x=0,lx-1 do
         lg.rectangle("fill",x*sc+ox,y*sc+oy,s,s)
@@ -41,7 +55,11 @@ function game:draw()
 
     lg.setColor(1,1,1,0.5)
     local p=math.min(math.max(#self.input-1,0),3)
-    lg.rectangle("fill",p*sc+ox,(self.try-1)*sc+oy,s,s)
+
+    if self.try<=4 then
+      lg.rectangle("fill",p*sc+ox,(self.try-1)*sc+oy,s,s)
+    end
+
     lg.setColor(1,1,1,1)
 
     for i=1,#self.input do
