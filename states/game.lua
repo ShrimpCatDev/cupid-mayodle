@@ -7,6 +7,12 @@ function game:enter()
   self.outcomes={}
   self.word={"m","a","y","o"}
 
+  self.sfx={
+    right=love.audio.newSource("assets/sfx/sfxRight.wav","static"),
+    wrong=love.audio.newSource("assets/sfx/sfxNo.wav","static"),
+    kinda=love.audio.newSource("assets/sfx/sfxKinda.wav","static")
+  }
+
   self.mayo=lg.newImage("assets/mayo.png")
 end
 
@@ -26,8 +32,6 @@ function game:draw()
         lg.rectangle("fill",x,gh-y,1,y)
       end
     end]]
-
-
 
     local w,h=48,48
     local x,y=gw/2-w/2,gh/2-h/2
@@ -90,6 +94,7 @@ function game:keypressed(k)
   if k=="backspace" and #self.input>=1 then
     table.remove(self.input,#self.input)
   end
+
   if k=="return" and #self.input==4 then
     local t={}
     for k,v in ipairs(self.input) do
@@ -99,6 +104,7 @@ function game:keypressed(k)
 
     table.insert(self.outcomes,{})
     local o=self.outcomes[#self.outcomes]
+    local state="wrong"
 
     for k,v in ipairs(t) do
       local found=0
@@ -112,14 +118,14 @@ function game:keypressed(k)
             found=2
             o[#o]=2
           end
+          state="kinda"
           break
         end
       end
-      print(found)
     end
 
-    print(inspect(self.outcomes))
-
+    self.sfx[state]:stop()
+    self.sfx[state]:play()
 
     self.input={}
     self.try=self.try+1
