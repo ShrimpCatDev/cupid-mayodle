@@ -14,11 +14,25 @@ function game:enter()
   }
 
   self.mayo=lg.newImage("assets/mayo.png")
+  self.timer=timer:new()
+
+  self.disp={}
+  self.frozen=false
 end
 
 function game:update(dt)
-
+  self.timer:update(dt)
+  for k,v in ipairs(self.disp) do
+    if v.update then v:update(dt) end
+  end
+  killStuff(self.disp)
 end
+
+local colors={
+  {0.3,0.3,0.3,1},
+  {46/256, 191/256, 38/256},
+  {224/256, 195/256, 27/256}
+}
 
 function game:draw()
   beginDraw()
@@ -57,11 +71,13 @@ function game:draw()
       end
     end
 
-    lg.setColor(1,1,1,0.5)
-    local p=math.min(math.max(#self.input-1,0),3)
+    if not self.frozen then
+      lg.setColor(1,1,1,0.5)
+      local p=math.min(#self.input,3)
 
-    if self.try<=4 then
-      lg.rectangle("fill",p*sc+ox,(self.try-1)*sc+oy,s,s)
+      if self.try<=4 then
+        lg.rectangle("fill",p*sc+ox,(self.try-1)*sc+oy,s,s)
+      end
     end
 
     lg.setColor(1,1,1,1)
@@ -70,17 +86,17 @@ function game:draw()
         lg.print(self.input[i],(i-1)*sc+ox+2,(self.try-1)*sc+oy-3)
     end
 
-    local colors={
-      {0.3,0.3,0.3,1},
-      {46/256, 191/256, 38/256},
-      {224/256, 195/256, 27/256}
-    }
+    for k,v in ipairs(self.disp) do
+        if v.draw then v:draw() end
+    end
 
     for y,v in ipairs(self.tries) do
       for i=1,#v do
-        local c=self.outcomes[y][i]
-        lg.setColor(colors[c+1])
-        lg.rectangle("fill",(i-1)*sc+ox,(y-1)*sc+oy,s,s)
+        if y<#self.tries or not self.frozen then
+          local c=self.outcomes[y][i]
+          lg.setColor(colors[c+1])
+          lg.rectangle("fill",(i-1)*sc+ox,(y-1)*sc+oy,s,s)
+        end
         lg.setColor(1,1,1,1)
         lg.print(v[i],(i-1)*sc+ox+2,(y-1)*sc+oy-3)
       end
@@ -91,50 +107,86 @@ function game:draw()
 end
 
 function game:keypressed(k)
-  if k=="backspace" and #self.input>=1 then
-    table.remove(self.input,#self.input)
-  end
-
-  if k=="return" and #self.input==4 then
-    local t={}
-    for k,v in ipairs(self.input) do
-      table.insert(t,v)
+  if not self.frozen then
+    if k=="backspace" and #self.input>=1 then
+      table.remove(self.input,#self.input)
     end
-    table.insert(self.tries,t)
 
-    table.insert(self.outcomes,{})
-    local o=self.outcomes[#self.outcomes]
-    local state="wrong"
+    if k=="return" and #self.input==4 then
+      local t={}
+      for k,v in ipairs(self.input) do
+        table.insert(t,v)
+      end
+      table.insert(self.tries,t)
 
-    for k,v in ipairs(t) do
-      local found=0
-      table.insert(o,0)
-      for i,j in ipairs(self.word) do
-        if v==j then
-          if k==i then
-            found=1
-            o[#o]=1
-          else
-            found=2
-            o[#o]=2
+      table.insert(self.outcomes,{})
+      local o=self.outcomes[#self.outcomes]
+      local state="wrong"
+
+      for k,v in ipairs(t) do
+        local found=0
+        table.insert(o,0)
+        for i,j in ipairs(self.word) do
+          if v==j then
+            if k==i then
+              found=1
+              o[#o]=1
+            else
+              found=2
+              o[#o]=2
+            end
+            state="kinda"
+            break
           end
-          state="kinda"
-          break
         end
       end
+
+      self.sfx[state]:stop()
+      self.sfx[state]:play()
+
+      self.frozen=true
+
+      local s=10
+      local sc=s+1
+      local lx,ly=4,4
+
+      local ox=sc*(lx/2)+lx
+      local oy=sc*(ly/2)+ly
+
+      self.disp={}
+      self.timer:script(function(wait)
+        for i=1,4 do
+          local t={
+              draw=function(se)
+                local c=self.outcomes[#self.outcomes][i]
+                lg.setColor(colors[c+1])
+                lg.rectangle("fill",(i-1)*sc+ox,(#self.outcomes-1)*sc+oy,se.w,se.h)
+              end,
+              w=0,
+              h=s
+          }
+          table.insert(self.disp,t)
+          self.timer:tween(0.1,t,{w=s},"out-quad",function()
+
+          end)
+          wait(0.08)
+        end
+        wait(0.2)
+        self.frozen=false
+      end)
+
+      self.input={}
+      self.try=self.try+1
+      print(inspect(self.outcomes))
     end
-
-    self.sfx[state]:stop()
-    self.sfx[state]:play()
-
-    self.input={}
-    self.try=self.try+1
   end
 end
 
 function game:textinput(k)
-  if #self.input<4 then
-    table.insert(self.input,k)
+  if not self.frozen then
+    if #self.input<4 then
+      table.insert(self.input,k)
+    end
   end
 end
 

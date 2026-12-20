@@ -5,6 +5,16 @@ gw,gh=96,96
 
 require('lib.require')
 
+--yoinked from a different game im working on :3
+function killStuff(root)
+    for i=#root,1,-1 do
+        local b=root[i]
+        if b.kill then
+            table.remove(root,i)
+        end
+    end
+end
+
 function love.load()
   inspect=require('lib.inspect')
 
@@ -23,6 +33,8 @@ function love.load()
 
   states=require.tree('states')
 
+  timer=require("hump.timer")
+
   gs.switch(states.game)
 end
 
@@ -37,7 +49,7 @@ function endDraw()
 end
 
 function love.update(dt)
-
+  timer.update()
 end
 
 function love.draw()
