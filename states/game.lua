@@ -13,7 +13,7 @@ function game:enter()
     kinda=love.audio.newSource("assets/sfx/sfxKinda.wav","static")
   }
 
-  self.mayo=lg.newImage("assets/mayo.png")
+  self.mayo=lg.newImage("assets/mayo1.png")
   self.timer=timer:new()
 
   self.disp={}
@@ -46,6 +46,20 @@ function game:draw()
         lg.rectangle("fill",x,gh-y,1,y)
       end
     end]]
+
+    lg.setColor(1,1,1,0.2)
+    for y=-1,16 do
+      for i=-1,16 do
+        local w,h=self.mayo:getWidth(),self.mayo:getHeight()
+        local d=1
+        if y%2==0 then
+          d=-1
+        end
+        local x=(i*w)+((love.timer.getTime()*d*4)%w)
+        lg.draw(self.mayo,x,y*h)
+      end
+    end
+    lg.setColor(1,1,1,1)
 
     local w,h=48,48
     local x,y=gw/2-w/2,gh/2-h/2
