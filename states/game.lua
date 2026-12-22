@@ -1,6 +1,7 @@
 local game={}
 
 mouse={x=0,y=0}
+first=true
 
 function game:enter()
   self.input={}
@@ -23,10 +24,10 @@ function game:enter()
 
   self.over=ui:control(nil,0,0,gw,gh,true)
   self.over.preDraw=function(se)
-    lg.setColor(0,0,0,0.5)
+    lg.setColor(0,0,0,0.7)
     lg.rectangle("fill",0,0,gw,gh)
     lg.setColor(1,1,1,1)
-    cprint("Hello world",gw/2,16)
+    cprint("-Mayodle-",gw/2,16)
   end
 
   self.over.pressFunc=function(se)
@@ -35,20 +36,20 @@ function game:enter()
 
   local b=ui:control(self.over,10,10,8,8,true)
 
-  local x,y,w,h=ui.drawButton("Meow",gw/2,64)
+  local x,y,w,h=ui.drawButton("Play",gw/2,64) --WHY DID I DO THIS TwT
   b.x,b.y,b.w,b.h=x-w/2,y,w,h
 
   b.colors={
-    [true]={0.4,0.4,1,1},
-    [false]={0,0,1,1}
+    [true]={0.1,0.5,1,1},
+    [false]={0.05,0.3,0.8,1}
   }
   b.state=1
   b.preDraw=function(se)
-    ui.drawButton("Meow",se.x,se.y,se.colors[se.state],{1,1,1,1})
+    ui.drawButton("Play",se.x,se.y,se.colors[se.state],{1,1,1,1})
   end
   b.pressFunc=function(se)
     print("meow :3")
-    self:enter()
+    self.over.show=false
   end
   b.updateFunc=function(se,dt)
     se.state=se.hover
