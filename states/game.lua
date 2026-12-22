@@ -21,26 +21,30 @@ function game:enter()
   self.disp={}
   self.frozen=false
 
-  self.over=ui:control(nil,0,0,gw,gh,false)
+  self.over=ui:control(nil,0,0,gw,gh,true)
   self.over.preDraw=function(se)
     lg.setColor(0,0,0,0.5)
     lg.rectangle("fill",0,0,gw,gh)
     lg.setColor(1,1,1,1)
     cprint("Hello world",gw/2,16)
   end
+
   self.over.pressFunc=function(se)
 
   end
 
   local b=ui:control(self.over,10,10,8,8,true)
+  b.x,b.y,b.w,b.h=ui.drawButton("Meow",0,0,"left",{0,0,1,1},{1,1,1,1})
   b.colors={
-    [true]={0,0,1,1},
-    [false]={1,1,1,1}
+    [true]={0.4,0.4,1,1},
+    [false]={0,0,1,1}
   }
   b.state=1
   b.preDraw=function(se)
-    lg.setColor(se.colors[se.state])
-    lg.rectangle("fill",se.x,se.y,se.w,se.h)
+    --lg.setColor(se.colors[se.state])
+    --lg.rectangle("fill",se.x,se.y,se.w,se.h)
+
+    ui.drawButton("Meow",se.x,se.y,"left",se.colors[se.state],{1,1,1,1})
   end
   b.pressFunc=function(se)
     print("meow :3")
