@@ -21,7 +21,7 @@ function game:enter()
   self.disp={}
   self.frozen=false
 
-  self.over=ui:control(nil,0,0,gw,gh,true)
+  self.over=ui:control(nil,0,0,gw,gh,false)
   self.over.preDraw=function(se)
     lg.setColor(0,0,0,0.5)
     lg.rectangle("fill",0,0,gw,gh)
@@ -44,6 +44,7 @@ function game:enter()
   end
   b.pressFunc=function(se)
     print("meow :3")
+    self:enter()
   end
   b.updateFunc=function(se,dt)
     se.state=se.hover
@@ -153,7 +154,7 @@ function game:draw()
 end
 
 function game:keypressed(k)
-  if not self.frozen then
+  if not self.frozen and not self.over.show then
     if k=="backspace" and #self.input>=1 then
       table.remove(self.input,#self.input)
     end
@@ -219,6 +220,9 @@ function game:keypressed(k)
         end
         wait(0.2)
         self.frozen=false
+        if self.try>4 then
+          self.over.show=true
+        end
       end)
 
       self.input={}
@@ -229,7 +233,7 @@ function game:keypressed(k)
 end
 
 function game:textinput(k)
-  if not self.frozen then
+  if not self.frozen and not self.over.show then
     if #self.input<4 then
       table.insert(self.input,k)
     end

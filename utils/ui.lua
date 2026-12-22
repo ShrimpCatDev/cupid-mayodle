@@ -6,7 +6,8 @@ function ui:control(parent,x,y,w,h,show)
   t.parent=parent or nil
   t.x,t.y=x or 0,y or 0
   t.w,t.h=w or 3, h or 3
-  t.show=false or show
+
+  t.show=show
 
   if t.parent then table.insert(t.parent.children,t) end
 
