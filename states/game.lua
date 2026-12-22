@@ -1,5 +1,7 @@
 local game={}
 
+mouse={x=0,y=0}
+
 function game:enter()
   self.input={}
   self.try=1
@@ -18,6 +20,34 @@ function game:enter()
 
   self.disp={}
   self.frozen=false
+
+  self.over=ui:control(nil,0,0,gw,gh,true)
+  self.over.preDraw=function(se)
+    lg.setColor(0,0,0,0.5)
+    lg.rectangle("fill",0,0,gw,gh)
+    lg.setColor(1,1,1,1)
+    cprint("Hello world",gw/2,16)
+  end
+  self.over.pressFunc=function(se)
+
+  end
+
+  local b=ui:control(self.over,10,10,8,8,true)
+  b.colors={
+    [true]={0,0,1,1},
+    [false]={1,1,1,1}
+  }
+  b.state=1
+  b.preDraw=function(se)
+    lg.setColor(se.colors[se.state])
+    lg.rectangle("fill",se.x,se.y,se.w,se.h)
+  end
+  b.pressFunc=function(se)
+    print("meow :3")
+  end
+  b.updateFunc=function(se,dt)
+    se.state=se.hover
+  end
 end
 
 function game:update(dt)
@@ -26,6 +56,7 @@ function game:update(dt)
     if v.update then v:update(dt) end
   end
   killStuff(self.disp)
+  self.over:update(dt)
 end
 
 local colors={
@@ -117,6 +148,7 @@ function game:draw()
     end
 
     lg.setColor(1,1,1,1)
+    self.over:draw()
   endDraw()
 end
 
@@ -201,6 +233,13 @@ function game:textinput(k)
     if #self.input<4 then
       table.insert(self.input,k)
     end
+  end
+end
+
+function game:mousepressed(x,y)
+  local iv,mx,my=shove.mouseToViewport()
+  if iv then
+    self.over:press(mx,my)
   end
 end
 

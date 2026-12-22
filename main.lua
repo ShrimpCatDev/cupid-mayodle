@@ -1,4 +1,5 @@
 shove=require('lib.shove')
+cupid=require("cupid")
 lg=love.graphics
 
 gw,gh=96,96
@@ -16,6 +17,7 @@ function killStuff(root)
 end
 
 function love.load()
+  require("utils.func")
   inspect=require('lib.inspect')
 
   shove.setResolution(gw,gh,{fitMethod="pixel",renderMode="layer"})
@@ -34,6 +36,8 @@ function love.load()
   states=require.tree('states')
 
   timer=require("hump.timer")
+
+  ui=require("utils.ui")
 
   gs.switch(states.game)
 end
