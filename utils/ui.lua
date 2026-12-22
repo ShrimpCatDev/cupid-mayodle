@@ -57,25 +57,23 @@ function ui:control(parent,x,y,w,h,show)
   return t
 end
 
-function ui.drawButton(t,x,y,layout,bc,tc)
+function ui.drawButton(t,x,y,bc,tc)
   local f=lg.getFont()
   local tw=f:getWidth(t)
   local padding=2
-  local xx=x
 
   local w,h=(tw+padding),(f:getHeight()-2+padding)
 
-  if layout and layout=="center" then
-    xx=x-w/2
-  end
+  local c1={0,0,0,1}
+  local c2={1,1,1,1}
 
-  lg.setColor(bc)
-  lg.rectangle("fill",xx,y,w,h-2,2,2)
-  lg.setColor(tc)
-  lg.print(t,xx+(padding/2),y-2)
+  lg.setColor(bc or c1)
+  lg.rectangle("fill",x,y,w,h-2,2,2)
+  lg.setColor(tc or c2)
+  lg.print(t,x+(padding/2),y-2)
   lg.setColor(1,1,1,1)
 
-  return xx,y,w,(f:getHeight()-2+padding)
+  return x,y,w,(f:getHeight()-2+padding)
 end
 
 return ui
