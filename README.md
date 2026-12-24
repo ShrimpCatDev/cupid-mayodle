@@ -1,6 +1,6 @@
 # Mayodle
 
-[![Mayodle](https://cupid.hackclub.com/api/games/6qj7p4kya5/thumbnail.png?v=87b836ad3c8d)](https://cupid.hackclub.com/play/6qj7p4kya5)
+[![Mayodle](https://cupid.hackclub.com/api/games/6qj7p4kya5/thumbnail.png?v=a83bbd8d80eb)](https://cupid.hackclub.com/play/6qj7p4kya5)
 
 Wordle but mayo
 

@@ -5,6 +5,11 @@ first=true
 emojis={"⬛","🟩","🟨"}
 
 function game:enter()
+  fade:init()
+  fade:fade(0.3,1,0)
+
+  self.win=false
+
   self.input={}
   self.try=1
   self.tries={}
@@ -178,6 +183,7 @@ function game:draw()
 
     lg.setColor(1,1,1,1)
     self.over:draw()
+    fade:draw()
   endDraw()
 end
 
@@ -249,7 +255,7 @@ function game:keypressed(k)
         wait(0.2)
         self.frozen=false
 
-        local correct=false
+        self.win=false
         local did=0
         for i,j in ipairs(self.word) do
           print(t[i],j)
@@ -257,14 +263,14 @@ function game:keypressed(k)
             did=did+1
           end
         end
-        correct=did>=4
+        self.win=did>=4
 
-        print(correct)
+        print(self.win)
 
-        if self.try>4 or correct then
-          self.over.txt=self.over.txts[correct]
+        if self.try>4 or self.win then
+          self.over.txt=self.over.txts[self.win]
           self.over.show=true
-          self.endSfx[correct]:play()
+          self.endSfx[self.win]:play()
         end
       end)
 

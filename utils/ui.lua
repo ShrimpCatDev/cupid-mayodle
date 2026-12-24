@@ -67,6 +67,9 @@ function ui.drawButton(t,x,y,bc,tc)
   local c1={0,0,0,1}
   local c2={1,1,1,1}
 
+  lg.setColor(0,0,0,0.5)
+  lg.rectangle("fill",x+1,y+1,w,h-2,2,2)
+
   lg.setColor(bc or c1)
   lg.rectangle("fill",x,y,w,h-2,2,2)
   lg.setColor(tc or c2)
