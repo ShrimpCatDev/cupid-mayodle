@@ -2,6 +2,7 @@ local game={}
 
 mouse={x=0,y=0}
 first=true
+emojis={"⬛","🟩","🟨"}
 
 function game:enter()
   self.input={}
@@ -16,18 +17,28 @@ function game:enter()
     kinda=love.audio.newSource("assets/sfx/sfxKinda.wav","static")
   }
 
+  self.endSfx={
+    [true]=love.audio.newSource("assets/sfx/WIN.wav","static"),
+    [false]=love.audio.newSource("assets/sfx/LOSE.wav","static")
+  }
+
   self.mayo=lg.newImage("assets/mayo1.png")
   self.timer=timer:new()
 
   self.disp={}
   self.frozen=false
 
-  self.over=ui:control(nil,0,0,gw,gh,true)
+  self.over=ui:control(nil,0,0,gw,gh,false)
+  self.over.txts={
+    [true]="Genius! w0w!",
+    [false]="YOU IDIOT"
+  }
+  self.over.txt="meow"
   self.over.preDraw=function(se)
     lg.setColor(0,0,0,0.7)
     lg.rectangle("fill",0,0,gw,gh)
     lg.setColor(1,1,1,1)
-    cprint("-Mayodle-",gw/2,16)
+    cprint(se.txt,gw/2,16)
   end
 
   self.over.pressFunc=function(se)
@@ -35,8 +46,9 @@ function game:enter()
   end
 
   local b=ui:control(self.over,10,10,8,8,true)
+  local t="Share"
 
-  local x,y,w,h=ui.drawButton("Play",gw/2,64) --WHY DID I DO THIS TwT
+  local x,y,w,h=ui.drawButton(t,gw/2,64) --WHY DID I DO THIS TwT
   b.x,b.y,b.w,b.h=x-w/2,y,w,h
 
   b.colors={
@@ -45,11 +57,22 @@ function game:enter()
   }
   b.state=1
   b.preDraw=function(se)
-    ui.drawButton("Play",se.x,se.y,se.colors[se.state],{1,1,1,1})
+    ui.drawButton(t,se.x,se.y,se.colors[se.state],{1,1,1,1})
   end
   b.pressFunc=function(se)
     print("meow :3")
-    self.over.show=false
+
+    local t="Mayodle "..date.." "..#self.outcomes.."/4"
+    t=t.."\n"
+    for k,v in ipairs(self.outcomes) do
+      t=t.."\n"
+      for i,j in ipairs(v) do
+        print(j)
+        t=t..emojis[j+1]
+      end
+    end
+    print(t)
+    love.system.setClipboardText(t)
   end
   b.updateFunc=function(se,dt)
     se.state=se.hover
@@ -225,8 +248,23 @@ function game:keypressed(k)
         end
         wait(0.2)
         self.frozen=false
-        if self.try>4 then
+
+        local correct=false
+        local did=0
+        for i,j in ipairs(self.word) do
+          print(t[i],j)
+          if t[i]==j then
+            did=did+1
+          end
+        end
+        correct=did>=4
+
+        print(correct)
+
+        if self.try>4 or correct then
+          self.over.txt=self.over.txts[correct]
           self.over.show=true
+          self.endSfx[correct]:play()
         end
       end)
 

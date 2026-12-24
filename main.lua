@@ -1,6 +1,7 @@
 shove=require('lib.shove')
 cupid=require("cupid")
 lg=love.graphics
+date=os.date("%m.%d.%Y")
 
 gw,gh=96,96
 
@@ -17,6 +18,7 @@ function killStuff(root)
 end
 
 function love.load()
+  color=require("lib.hex2color")
   require("utils.func")
   inspect=require('lib.inspect')
 
@@ -38,8 +40,9 @@ function love.load()
   timer=require("hump.timer")
 
   ui=require("utils.ui")
+  fade=require("utils.fade")
 
-  gs.switch(states.game)
+  gs.switch(states.title)
 end
 
 function beginDraw()
@@ -53,7 +56,7 @@ function endDraw()
 end
 
 function love.update(dt)
-  timer.update()
+  timer.update(dt)
 end
 
 function love.draw()
