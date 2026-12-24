@@ -65,9 +65,14 @@ function game:enter()
     ui.drawButton(t,se.x,se.y,se.colors[se.state],{1,1,1,1})
   end
   b.pressFunc=function(se)
+    click:play()
     print("meow :3")
+    local a={
+      [true]=#self.outcomes,
+      [false]='X'
+    }
 
-    local t="Mayodle "..date.." "..#self.outcomes.."/4"
+    local t="Mayodle "..date.." "..a[self.win].."/4"
     t=t.."\n"
     for k,v in ipairs(self.outcomes) do
       t=t.."\n"
@@ -183,7 +188,6 @@ function game:draw()
 
     lg.setColor(1,1,1,1)
     self.over:draw()
-    fade:draw()
   endDraw()
 end
 
@@ -284,7 +288,7 @@ end
 function game:textinput(k)
   if not self.frozen and not self.over.show then
     if #self.input<4 then
-      table.insert(self.input,k)
+      table.insert(self.input,string.lower(k))
     end
   end
 end

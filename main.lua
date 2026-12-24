@@ -3,6 +3,8 @@ cupid=require("cupid")
 lg=love.graphics
 date=os.date("%m.%d.%Y")
 
+click=love.audio.newSource("assets/sfx/click.ogg","static")
+
 gw,gh=96,96
 
 require('lib.require')
@@ -42,7 +44,7 @@ function love.load()
   ui=require("utils.ui")
   fade=require("utils.fade")
 
-  gs.switch(states.title)
+  gs.switch(states.splash)
 end
 
 function beginDraw()
@@ -51,6 +53,7 @@ function beginDraw()
 end
 
 function endDraw()
+  fade:draw()
   shove.endLayer()
   shove.endDraw()
 end

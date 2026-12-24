@@ -19,6 +19,7 @@ function title:enter()
     ui.drawButton(t,se.x,se.y,b.colors[se.hover],{1,1,1,1})
   end
   b.pressFunc=function(se)
+    click:play()
     fade:fade(0.3,0,1,nil,function()
       gs.switch(states.game)
     end)
@@ -57,8 +58,6 @@ function title:draw()
     cprint("-Mayodle-",gw/2,gh/2-24)
 
     self.start:draw()
-
-    fade:draw()
   endDraw()
 end
 
