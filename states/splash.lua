@@ -5,15 +5,15 @@ function splash:enter()
   fade:fade(0.3,1,0)
   self.img=lg.newImage("assets/shrimpTitle.png")
 
-  self.state=1
+  self.state=2
 
   timer.script(function(wait)
-    wait(1.5)
+    --[[wait(1.5)
     fade:fade(0.3,0,1)
     wait(0.4)
     self.state=2
-    fade:fade(0.3,1,0)
-    wait(1.5)
+    fade:fade(0.3,1,0)]]
+    wait(2)
     fade:fade(0.5,0,1,nil,function()
         gs.switch(states.title)
     end)
